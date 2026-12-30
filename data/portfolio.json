@@ -1,26 +1,38 @@
 [
     {
-        "image": "image1.webp",
-        "title": "Booki",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#",
-        "width": 800,
-        "height": 317
+        "titre": "[Projet 1]",
+        "description": "[Description courte, en 2 phrases]",
+        "lien": "",
+        "image": "",
+        "competences": [
+            "Technique : [compétence 1]",
+            "Technique : [compétence 2]",
+            "Soft skill : adaptabilité",
+            "Soft skill : curiosité analytique"
+        ]
     },
     {
-        "image": "image2.webp",
-        "title": "Mon Vieux grimoire",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#",
-        "width": 728,
-        "height": 285
+        "titre": "[Projet 2]",
+        "description": "[Description courte, en 2 phrases]",
+        "lien": "",
+        "image": "",
+        "competences": [
+            "Technique : [compétence 1]",
+            "Technique : [compétence 2]",
+            "Soft skill : adaptabilité",
+            "Soft skill : curiosité analytique"
+        ]
     },
     {
-        "image": "image3.webp",
-        "title": "Kasa",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "link": "#",
-        "width": 512,
-        "height": 203
+        "titre": "[Projet 3]",
+        "description": "[Description courte, en 2 phrases]",
+        "lien": "",
+        "image": "",
+        "competences": [
+            "Technique : [compétence 1]",
+            "Technique : [compétence 2]",
+            "Soft skill : adaptabilité",
+            "Soft skill : curiosité analytique"
+        ]
     }
 ]

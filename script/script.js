@@ -1,108 +1,47 @@
-// Function to add the "navbarDark" class to the navbar on scroll
-function handleNavbarScroll() {
-    const header = document.querySelector(".navbar");
-    window.onscroll = function () {
-        const top = window.scrollY;
-        if (top >= 100) {
-            header.classList.add("navbarDark");
-        } else {
-            header.classList.remove("navbarDark");
-        }
-    };
+function menuLateral(racine){
+
+// ===== LETTRE DE RECOMMANDATION =====
+if(racine&&!racine.dataset.lettre){racine.dataset.lettre='1';racine.addEventListener('click',function(e){if(e.target.closest('[data-voir-lettre]'))racine.querySelector('#fiche-lettre').showModal();});}
+
+// ===== CONTACT =====
+if(racine&&!racine.dataset.boites){racine.dataset.boites='1';racine.addEventListener('click',function(e){var b=e.target.closest('[data-boite]');if(!b)return;var a=racine.querySelector('#adr-'+b.dataset.boite),ouvre=a.hidden;a.hidden=!ouvre;b.setAttribute('aria-expanded',ouvre);});}
+
+// ===== PARCOURS =====
+if(racine&&!racine.dataset.etapes){racine.dataset.etapes='1';
+var ouvrirEtape=function(c){var deja=c.getAttribute('aria-expanded')==='true';
+racine.querySelectorAll('.etape').forEach(function(x,i){var oui=x===c&&!deja;x.setAttribute('aria-expanded',oui);racine.querySelector('#detail-'+i).hidden=!oui;});
+if(!deja){racine.querySelector('#'+c.getAttribute('aria-controls')).scrollIntoView({block:'nearest',behavior:'smooth'});}};
+racine.addEventListener('click',function(e){var c=e.target.closest('.etape');if(c)ouvrirEtape(c);});
+racine.addEventListener('keydown',function(e){var c=e.target.closest('.etape');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ouvrirEtape(c);}});}
+
+// ===== POSEZ-MOI UNE QUESTION : les réponses =====
+if(racine&&!racine.dataset.questions){racine.dataset.questions='1';
+var R=[{"m": ["poec", "collective"], "q": "C'est quoi la POEC ?", "r": "La POEC est une formation en groupe, pour les personnes inscrites à France Travail. Elle répond aux besoins d'une branche professionnelle.", "u": "https://www.francetravail.fr/candidat/en-formation/mes-aides-financieres/la-preparation-operationnelle-1.html", "n": "France Travail"}, {"m": ["competence manque", "poei", "poe", "formation avant", "me former"], "q": "Une compétence manque ?", "r": "La POEI finance une formation avant l'embauche : jusqu'à 450 heures avec un organisme extérieur. Il faut déposer l'offre chez France Travail, et que j'y sois inscrit.", "u": "https://www.francetravail.fr/employeur/aides-aux-recrutements/les-aides-a-la-formation/la-preparation-operationnelle-a.html", "n": "France Travail"}, {"m": ["professionnalisation", "contrat pro", "alternance", "apprentissage", "apprenti"], "q": "Et l'alternance ?", "r": "Je propose le contrat de professionnalisation. Sous conditions, France Travail verse à l'entreprise jusqu'à 2 000 € pour l'embauche d'un demandeur d'emploi (montant 2026).", "u": "https://www.francetravail.fr/employeur/aides-aux-recrutements/les-aides-a-lembauche/aide-a-lembauche-dun-demandeur-d.html", "n": "France Travail"}, {"m": ["immersion", "pmsmp", "essai", "tester"], "q": "Peut-on faire un essai ?", "r": "Oui, avec une immersion (PMSMP) : 30 jours au plus. Ce n'est pas un contrat de travail. Elle demande une convention.", "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14102", "n": "Service-Public"}, {"m": ["periode de reconversion", "pro-a", "pro a"], "q": "La période de reconversion ?", "r": "Ce dispositif, pour les salariés, permet de se former à un nouveau métier. Il remplace la Pro-A depuis 2026.", "u": "https://entreprendre.service-public.gouv.fr/actualites/A18798", "n": "Entreprendre Service-Public"}, {"m": ["aide", "financ", "embauche", "recrut"], "q": "Quelles aides pour m'embaucher ?", "r": "Les principales : la POEI (formation avant embauche), le contrat de professionnalisation et l'immersion. Posez-moi la question sur l'une d'elles. Conditions à vérifier avec France Travail."}, {"m": ["passe", "apporte", "marine", "artilleur"], "q": "Qu'est-ce que votre passé apporte au test ?", "r": "Dans la Marine, j'étais artilleur. Chaque manipulation était dangereuse, donc tout reposait sur des contrôles réguliers, suivis avec rigueur. J'étais expert de mon métier, et j'ai appris à résoudre des incidents. C'est ce réflexe que je veux mettre au service du test."}, {"m": ["fier", "patchwork"], "q": "De quoi êtes-vous le plus fier ?", "r": "Mon parcours est un patchwork de métiers exigeants. À chaque fois, j'ai fait en sorte de ne jamais ralentir l'équipe. Chez Bardo Paysage, je suis passé de O2 à O4."}, {"m": ["progress", "amelior", "defaut", "faiblesse"], "q": "Sur quoi devez-vous progresser ?", "r": "Je dois gagner en expérience sur des situations que je n'ai pas encore rencontrées. Je vise la certification ISTQB, et je veux élargir le nombre d'outils que je maîtrise."}, {"m": ["desaccord", "conflit"], "q": "Comment gérez-vous un désaccord avec un développeur ?", "r": "Je cherche une solution qui tienne compte de nos divergences. Je m'appuie sur des faits : les étapes pour reproduire le bug, ce qui était attendu, ce qui s'est passé. J'écoute le développeur, puis on avance ensemble."}, {"m": ["pression", "stress", "deadline", "delai"], "q": "Comment gérez-vous la pression ?", "r": "La pression ne me fait pas aller plus loin. En revanche, elle me pousse à définir vite mes objectifs et mes priorités, et c'est comme ça que j'accomplis mes tâches."}, {"m": ["deux ans", "2 ans", "avenir", "cybersecurite"], "q": "Où vous voyez-vous dans deux ans ?", "r": "Je me vois certifié ISTQB, testeur confirmé, et membre à part entière d'une équipe. Plus tard, j'aimerais me diriger vers la cybersécurité, dans le prolongement du test."},{"m": ["parcours", "experience"], "q": "Quel est votre parcours ?", "r": "La Marine nationale, puis le bâtiment (de manœuvre à mon compte), puis le paysage chez Bardo Paysage. Aujourd'hui, je me forme au test logiciel avec OpenClassrooms. Diplôme à venir."}, {"m": ["outil", "jira", "cypress", "postman", "competence"], "q": "Quels outils utilisez-vous ?", "r": "Jira pour le suivi des anomalies, Cypress pour les tests automatisés, Postman pour les tests d'API. J'ai des notions de JavaScript, et j'utilise Claude comme assistant IA."},{"m": ["bon testeur", "qualite"], "q": "Qu'est-ce qu'un bon testeur ?", "r": "Un bon testeur ne s'enferme pas dans ses habitudes. Il essaie de nouvelles choses, il signale tout de suite ce qui paraît inhabituel, et il communique avec l'équipe en respectant le rôle de chacun."},{"m": ["bug", "signal", "comment testez"], "q": "Comment trouvez-vous un bug ?", "r": "J'analyse d'abord les exigences, surtout les fonctionnalités principales. Puis je fais des tests exploratoires en me mettant à la place de personas. Quand je trouve un bug, je le documente dans Jira, avec les étapes pour le reproduire. Si j'ai une piste sur la cause, je l'ajoute, comme une hypothèse."},{"m": ["manuel", "automatis", "regression"], "q": "Test manuel ou automatisé ?", "r": "Ce sont deux approches complémentaires. L'automatisé fait gagner du temps sur les tests très répétitifs, comme la non-régression, que j'ai prévue dans une stratégie de test. J'ai pratiqué l'automatisation avec Cypress. Le manuel est plus adapté aux petites vérifications et à l'exploratoire."},{"m": ["agile", "scrum", "sprint"], "q": "Connaissez-vous la méthode agile ?", "r": "J'en maîtrise les principes, et je les ai appliqués en planifiant mes tests par sprints. Je veux maintenant les éprouver au sein d'une équipe."}, {"m": ["selenium"], "q": "Connaissez-vous Selenium ?", "r": "Je ne connais pas encore Selenium. J'ai pratiqué Cypress, qui repose sur le même principe, donc je peux apprendre vite. Et si une compétence manque, la POEI peut financer la formation avant l'embauche."},{"m": ["git", "commit", "branche"], "q": "Comment utilisez-vous Git ?", "r": "Je m'en sers pour les bases : enregistrer mes modifications avec des commits, et héberger mes projets sur GitHub. Je veux apprendre les branches et le travail à plusieurs."},{"m": ["accessibilite", "lighthouse", "wave"], "q": "Comment vérifiez-vous l'accessibilité d'un site ?", "r": "Je m'appuie sur Lighthouse et WAVE. Sur mon portfolio, j'ai corrigé les contrastes, l'ordre des titres et les descriptions d'images, et je vais mesurer le résultat."},{"m": ["ia", "intelligence artificielle", "chatgpt"], "q": "Comment utilisez-vous l'IA ?", "r": "J'utilise l'IA pour structurer mes idées, apprendre de nouvelles compétences et mieux comprendre un sujet dans son ensemble. Elle me fait gagner en efficacité, pas en rapidité. Je vérifie toujours ses propositions et je les corrige quand elles sont fausses ou exagérées."},{"m": ["disponib", "preavis", "commencer"], "q": "À partir de quand êtes-vous disponible ?", "r": "Je suis disponible dès maintenant, sans préavis. Je passe ma soutenance début janvier.", "u": "https://www.francetravail.fr/employeur/aides-aux-recrutements/les-aides-a-la-formation/la-preparation-operationnelle-a.html", "n": "La POEI sur France Travail"},{"m": ["contrat", "cdi", "cdd"], "q": "Quel contrat cherchez-vous ?", "r": "Je cherche principalement un CDI. Un CDD qui débouche sur un CDI m'intéresse aussi."},{"m": ["teletravail", "zone", "mobil", "presentiel", "lieu", "distance", "ou cherchez"], "q": "Où cherchez-vous, et le télétravail ?", "r": "Je privilégie le télétravail, partout en France. Je peux aussi travailler en présentiel dans un rayon d'une heure à une heure et demie autour de chez moi."},{"m": ["xss", "faille", "injection", "securite"], "q": "Avez-vous déjà testé une faille XSS ?", "r": "Le test XSS faisait partie de l'énoncé. Sur les conseils de mon mentor, j'ai testé les endroits où l'on peut injecter du code, comme les formulaires. J'ai trouvé une faille, mais très difficilement exploitable."},{"m": ["smoke"], "q": "Qu'est-ce qu'un smoke test, pour vous ?", "r": "Le smoke test est mon point d'entrée sur n'importe quel projet. Je vérifie tout de suite les fonctions essentielles : l'affichage des boutons et des champs, ou la connexion. Si elles ne marchent pas, ça ne sert à rien de lancer la suite des tests."},{"m": ["istqb", "certifi"], "q": "Avez-vous la certification ISTQB ?", "r": "Je n'ai pas encore la certification ISTQB. C'est un objectif à deux ans : je veux d'abord gagner de l'expérience en entreprise, puis passer la certification."},{"m": ["diplome", "soutenance"], "q": "Quand aurez-vous votre diplôme ?", "r": "Ma soutenance est dans les premières semaines de janvier. J'aurai mon diplôme à l'issue, une fois qu'elle sera validée."}],D="Vous ne trouvez pas de réponse à votre question ? Envoyez-la-moi par mail.",MAIL="decreusesovanaqa@gmail.com";
+var norme=function(x){return ' '+x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]+/g,' ')+' ';};
+var dire=function(x){var l=racine.querySelector('#lien-reponse');racine.querySelector('#texte-reponse').textContent=x?x.r:D;l.hidden=!(x&&x.u);racine.querySelector('#mail-bloc').hidden=!!x;if(!x)racine.querySelector('#mail-question').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Question depuis votre portfolio')+'&body='+encodeURIComponent(racine.querySelector('#q').value.trim());if(x&&x.u){l.href=x.u;l.textContent='Source : '+x.n;}};
+var chercher=function(){var v=norme(racine.querySelector('#q').value);if(!v.trim())return;dire(R.find(function(x){return x.m.some(function(m){return m==='poe'?v.indexOf(' poe ')>-1:v.indexOf(' '+m)>-1;});}));};
+racine.addEventListener('click',function(e){var s=e.target.closest('[data-q]');if(s){racine.querySelector('#q').value=R[s.dataset.q].q;dire(R[s.dataset.q]);if(s.hasAttribute('data-liste'))racine.querySelector('#reponse').scrollIntoView({block:'center'});}else if(e.target.closest('#demander'))chercher();});
+racine.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='q'){e.preventDefault();chercher();}});}
+
+// ===== FENÊTRES DES PROJETS =====
+if(racine&&!racine.dataset.fiches){racine.dataset.fiches='1';racine.addEventListener('click',function(e){
+var o=e.target.closest('[data-projet]');if(o){racine.querySelector('#fiche-'+o.dataset.projet).showModal();return;}
+if(e.target.closest('[data-fermer]')){e.target.closest('dialog').close();}
+if(e.target.tagName==='DIALOG'){var z=e.target.getBoundingClientRect();if(e.clientX<z.left||e.clientX>z.right||e.clientY<z.top||e.clientY>z.bottom)e.target.close();}});}
+
+
+// ===== MENUS et apparition du texte =====
+  if(!racine||racine.dataset.pret)return; racine.dataset.pret="1";
+  const haut=racine.querySelector("nav:not(.cote)"), cote=racine.querySelector(".cote"), bouton=cote.querySelector("button");
+  const ouvrir=(oui)=>{cote.classList.toggle("ouvert",oui);bouton.setAttribute("aria-expanded",oui)};
+  bouton.addEventListener("click",()=>ouvrir(!cote.classList.contains("ouvert")));
+  cote.querySelectorAll("a").forEach((a)=>a.addEventListener("click",()=>ouvrir(false)));
+  new IntersectionObserver(([e])=>{cote.classList.toggle("visible",!e.isIntersecting);if(e.isIntersecting)ouvrir(false)}).observe(haut);
+  const bloc=racine.querySelector("#moi"), textes=bloc.querySelectorAll(".apparait");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    textes.forEach((t)=>t.classList.add("cache"));
+    const vue=new IntersectionObserver(([e])=>{if(e.isIntersecting){textes.forEach((t)=>t.classList.remove("cache"));vue.disconnect()}},{threshold:0.3});
+    vue.observe(bloc);
+  }
 }
-
-// Function to handle navbar collapse on small devices after a click
-function handleNavbarCollapse() {
-    const navLinks = document.querySelectorAll(".nav-item");
-    const menuToggle = document.getElementById("navbarSupportedContent");
-
-    navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            if (menuToggle.classList.contains("show")) {
-                bootstrap.Collapse.getOrCreateInstance(menuToggle).hide();
-            }
-        });
-    });
-}
-
-// Function to dynamically create HTML elements from the JSON file
-function createSkillsFromJSON() {
-    const container = document.querySelector("#skills .container");
-    let row = document.createElement("div");
-    row.classList.add("row");
-
-    // Load the JSON file
-    fetch("data/skills.json")
-        .then((response) => response.json())
-        .then((data) => {
-            // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
-                const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
-                card.innerHTML = `
-                    <div class="card skillsText">
-                        <div class="card-body">
-                            <img src="images/${item.image}" alt="" width="${item.width}" height="${item.height}" loading="lazy">
-                            <h3 class="card-title h4 mt-3">${item.title}</h3>
-                            <p class="card-text mt-3">${item.text}</p>
-                        </div>
-                    </div>
-                `;
-
-                // Append the card to the current row
-                row.appendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
-            });
-        });
-}
-// Function to dynamically create HTML elements from the JSON file
-function createPortfolioFromJSON() {
-    const container = document.querySelector("#portfolio .container");
-    let row = document.createElement("div");
-    row.classList.add("row");
-
-    // Load the JSON file
-    fetch("data/portfolio.json")
-        .then((response) => response.json())
-        .then((data) => {
-            // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
-                const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
-                card.innerHTML = `
-                    <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/${item.image}" alt="Aperçu du projet ${item.title}" width="${item.width}" height="${item.height}" loading="lazy">
-                    <div class="card-body">
-                        <h3 class="card-title h4">${item.title}</h3>
-                        <p class="card-text">${item.text}</p>
-                        <div class="text-center">
-                            <a href="${item.link}" class="btn btn-success">Voir le projet ${item.title}</a>
-                        </div>
-                    </div>
-                </div>
-                `;
-
-                // Append the card to the current row
-                row.appendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
-            });
-        });
-}
-
-// Call the functions to execute the code
-handleNavbarScroll();
-handleNavbarCollapse();
-createSkillsFromJSON();
-createPortfolioFromJSON();
+menuLateral(document.getElementById("page"));

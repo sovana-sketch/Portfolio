@@ -1,0 +1,23 @@
+{
+    "reponses": [
+        {
+            "mots": [
+                "compétence",
+                "selenium",
+                "cypress",
+                "postman",
+                "maîtrise",
+                "connaissez",
+                "connais-tu"
+            ],
+            "texte": "Si je ne maîtrise pas encore cette compétence, la POEI (préparation opérationnelle à l'emploi individuelle) peut aider à financer ma formation avant l'embauche, sous conditions.",
+            "lien": "https://www.francetravail.fr/candidat/en-formation/mes-aides-financieres/la-preparation-operationnelle-a.html",
+            "libelle": "Voir la page France Travail"
+        }
+    ],
+    "defaut": {
+        "texte": "Je n'ai pas encore de réponse préparée. Vous pouvez me la poser directement.",
+        "lien": "#contact",
+        "libelle": "Me contacter"
+    }
+}

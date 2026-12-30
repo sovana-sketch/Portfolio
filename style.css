@@ -1,109 +1,56 @@
-/******* GENERAL *******/
-/* spacing on all sections */
-#about,
-#skills,
-#portfolio,
-#contact {
-    margin-top: 4rem;
-    padding-top: 4rem;
-}
-#about h2,
-#skills h2,
-#portfolio h2,
-#contact h2 {
-    margin-bottom: 3rem;
-}
-#contact {
-    padding-bottom: 4rem;
-}
 
-/* display background dark color on navbar scroll */
-.navbarScroll.navbarDark {
-    background-color: #333333;
-}
-.navbarScroll .navbar-nav .nav-link {
-    color: #ffffff;
-}
+/* ===== GÉNÉRAL ===== */
+body{margin:0}
+a{color:#f2f2f2}a:hover{color:#ffffff}
 
-/* hero background image */
-.bgimage {
-    height: 100vh;
-    max-height: 900px;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("images/image1.webp");
-    background-size: cover;
-    position: relative;
-}
-/* text css above hero image*/
-.hero_title {
-    font-size: 4.5rem;
-}
-.hero_desc {
-    font-size: 2rem;
-}
-.hero-text {
-    text-align: center;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-}
+/* ===== ACCUEIL ===== */
+.mur{animation:derive 7s ease-in-out infinite alternate}
+@keyframes derive{to{transform:translate(110px,80px)}}
+@media (prefers-reduced-motion: reduce){.mur{animation:none !important}}
 
-/* about */
-.imageAboutPage {
-    width: 100%;
-    height: auto;
-}
-.imageAboutPage {
-    border-radius: 50%;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-}
+/* ===== MENU SUR LE CÔTÉ ===== */
+.cote{display:none;position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:5;flex-direction:column;gap:6px;padding:8px;background:#0a0c0f;border:1px solid #aab2bd;border-radius:12px}
+.cote.visible{display:flex}
+.cote a,.cote button{position:relative;display:flex;align-items:center;gap:12px;min-width:44px;height:44px;padding:0 11px;box-sizing:border-box;background:none;border:0;color:#f2f2f2;text-decoration:none;cursor:pointer}
+.cote span{display:none;white-space:nowrap}
+.cote a:hover span,.cote a:focus-visible span{display:block;position:absolute;left:52px;padding:4px 12px;background:#0a0c0f;border-radius:6px}
+.cote.ouvert a span{display:block;position:static;padding:0}
+@media (max-width:900px){.cote{top:auto;bottom:12px;transform:none}.cote:not(.ouvert) a{display:none}}
 
-/* skills */
-.skillsText.card {
-    height: 350px;
-    cursor: pointer;
-}
-.skillsText img {
-    width: 100%;
-    height: 150px;
-    object-fit: contain;
-}
-#skills p {
-    text-align: center;
-}
-.skillsIcon {
-    font-size: 36px;
-    text-align: center;
-    width: 100%;
-}
-.card-title {
-    text-align: center;
-}
-.card:hover .skillsIcon {
-    color: #008000;
-}
-.skillsText:hover {
-    border: 1px solid #008000;
-}
+/* ===== QUI SUIS-JE ? (apparition du texte) ===== */
+.cache{opacity:0;transform:translateY(12px)}
+.apparait{transition-property:opacity,transform;transition-duration:.6s}
 
-/* portfolio */
-.portfolioContent img {
-    width: 100%;
-    height: auto;
-}
-#portfolio p {
-    text-align: center;
-}
+/* ===== PARCOURS ===== */
+.etape{position:relative;overflow:hidden;flex:1 1 400px;min-height:270px;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s,box-shadow .25s}
+.etape .fond{position:absolute;inset:0;width:100%;height:100%}
+.etape .texte{position:relative;padding:28px 24px 16px;background:linear-gradient(transparent,rgba(8,10,14,.82) 40%);color:#fff;text-shadow:0 1px 3px #000}
+.etape:hover,.etape:focus{transform:scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.55);z-index:1}
+@media (prefers-reduced-motion:reduce){.etape{transition:none}.etape:hover,.etape:focus{transform:none}}
 
-/* contact */
-.contactColumn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.contactColumn i {
-    color: #198754;
-}
+/* ===== PROJETS ===== */
+.projet{flex:1 1 280px;background:#1c2128;border:0;border-radius:8px;padding:20px;color:#f2f2f2;font:inherit;font-weight:bold;font-size:21px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:16px;transition:transform .25s}
+.projet{flex-basis:420px}.projet:hover,.projet:focus-visible{transform:translateY(-6px)}
 
-/* footer */
+/* ===== FENÊTRES (projets et lettre) ===== */
+.fiche{width:min(920px,calc(100% - 32px));box-sizing:border-box;background:#1c2128;color:#f2f2f2;border:0;border-radius:12px;padding:28px}
+.fiche::backdrop{background:rgba(0,0,0,.75)}
+.fiche h3{margin:0;font-size:28px}.fiche h4{margin:0;font-size:21px}
+.fiche .tete{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.fiche .fermer{background:#f2f2f2;color:#111418;border:0;border-radius:6px;padding:10px 20px;font:inherit;font-weight:bold;cursor:pointer}
+.fiche .cols{display:flex;flex-wrap:wrap;gap:32px}.fiche .cols>div{flex:1 1 280px}
+.fiche .comp{border-left:1px solid #aab2bd;padding-left:32px;display:flex;flex-direction:column;gap:14px}
+.fiche .puce{background:#2a313a;border-radius:8px;padding:14px 20px;animation:puce .4s both}
+@keyframes puce{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:640px){.fiche .comp{border-left:0;border-top:1px solid #aab2bd;padding:20px 0 0}}
+@media (prefers-reduced-motion:reduce){.fiche .puce{animation:none}.projet{transition:none}}
+
+/* ===== POSEZ-MOI UNE QUESTION ===== */
+.sugs{display:flex;flex-wrap:wrap;gap:12px}.sug{font:inherit;padding:10px 16px;border-radius:20px;border:2px solid #aab2bd;background:transparent;color:#f2f2f2;cursor:pointer}
+#lien-reponse{display:inline-block;margin-top:12px;color:#f2f2f2}#lien-reponse[hidden]{display:none}
+
+/* ===== PARCOURS (détails au clic) ===== */
+.etape{cursor:pointer}.etape[aria-expanded="true"]{outline:3px solid #f2f2f2;outline-offset:3px}
+.plus{display:inline-block;margin-top:8px;font-size:15px;text-decoration:underline}
+.detail{background:#2a313a;border-radius:8px;padding:24px 28px}.detail[hidden]{display:none}.detail h3{margin:0 0 8px}.detail p{margin:8px 0 0;animation:puce .5s both}
+@media (prefers-reduced-motion:reduce){.detail p{animation:none}}
